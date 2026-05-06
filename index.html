@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TankSide</title>
+<style>
+:root {
+    --bg: #FBF7EE;
+    --surface: #ffffff;
+    --primary: #FF6B5B;
+    --teal: #12B5A6;
+    --navy: #12283D;
+    --grey: #6F8198;
+    --stroke: rgba(18,40,61,0.08);
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.6;
+}
+.hero {
+    background: linear-gradient(135deg, #FF8674, #FFC857, #12B5A6);
+    color: white;
+    padding: 80px 24px 100px;
+    text-align: center;
+}
+.hero-icon {
+    width: 96px; height: 96px;
+    border-radius: 24px;
+    background: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    margin-bottom: 24px;
+    font-size: 56px;
+}
+h1 {
+    font-size: 56px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+}
+.tagline {
+    font-size: 22px;
+    opacity: 0.9;
+    margin: 0;
+}
+.container {
+    max-width: 720px;
+    margin: -60px auto 0;
+    padding: 0 24px 80px;
+}
+.card {
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 36px;
+    box-shadow: 0 20px 50px rgba(18,40,61,0.08);
+    border: 1px solid var(--stroke);
+}
+nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+nav a {
+    text-decoration: none;
+    color: var(--navy);
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--stroke);
+    font-size: 14px;
+    font-weight: 500;
+}
+nav a:hover { background: var(--primary); color: white; }
+h2 {
+    font-size: 28px;
+    margin: 36px 0 16px;
+    font-weight: 700;
+}
+h2:first-child { margin-top: 0; }
+h3 {
+    font-size: 18px;
+    margin: 24px 0 8px;
+    font-weight: 600;
+}
+p { margin: 0 0 16px; }
+a { color: var(--primary); }
+ul { padding-left: 20px; }
+li { margin-bottom: 8px; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+}
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--stroke);
+}
+th { font-weight: 600; }
+.tldr {
+    background: linear-gradient(135deg, rgba(255,107,91,0.10), rgba(18,181,166,0.10));
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 24px 0 32px;
+    border-left: 4px solid var(--primary);
+}
+.tldr ul { margin: 8px 0 0; }
+footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--grey);
+    font-size: 13px;
+}
+@media (max-width: 600px) {
+    h1 { font-size: 40px; }
+    .hero { padding: 56px 24px 80px; }
+    .container { margin-top: -40px; }
+    .card { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-icon">🐠</div>
+    <h1>TankSide</h1>
+    <p class="tagline">Fishtank monitoring &amp; help</p>
+</header>
+
+<main class="container">
+    <div class="card">
+        <nav>
+            <a href="#privacy">Privacy</a>
+            <a href="#support">Support</a>
+            <a href="#terms">Terms</a>
+            <a href="mailto:support@cadersclaw.com">Contact</a>
+        </nav>
+
+        <section id="privacy">
+            <h2>Privacy Policy</h2>
+            <p><em>Last updated: 2026-05-06</em></p>
+
+            <div class="tldr">
+                <strong>TL;DR</strong>
+                <ul>
+                    <li>TankSide is a private, local-first aquarium tracker. Your data never leaves your device unless you opt in to iCloud sync or use AI features.</li>
+                    <li>We don't run analytics or third-party tracking SDKs.</li>
+                    <li>We don't sell, rent, or share your data.</li>
+                    <li>We don't ask you to create an account.</li>
+                    <li>The community uses a randomly generated anonymous handle.</li>
+                </ul>
+            </div>
+
+            <h3>Data we collect</h3>
+
+            <p><strong>Tank data (stays local + iCloud).</strong> Tanks, parameter readings, photos, journal entries, equipment, dosing schedules, fish stock, costs, named pets — everything you log — is stored on your device using Apple's SwiftData framework. If you have iCloud enabled, this data mirrors privately to your Apple iCloud account. We don't see it.</p>
+
+            <p><strong>Subscription transactions.</strong> If you purchase a subscription, Apple stores the transaction. TankSide reads the signed receipt (JWS) to verify your subscription. The JWS is sent to our Cloudflare Worker only when you use a Pro feature.</p>
+
+            <p><strong>Photos sent to AI features (only when you tap).</strong> When you use AI photo diagnosis, AI test card scanner, AI fish identifier, or AI care assistant with a photo, the relevant image is uploaded to our Cloudflare Worker, which forwards it to Anthropic Claude for analysis. Neither the Worker nor Anthropic retains the photo or result for training or any other purpose.</p>
+
+            <p><strong>Community posts.</strong> The community uses an immutable random handle generated on first launch (e.g., "CalmDiscus42"). We see the random handle but never your real identity, email, or device IMEI.</p>
+
+            <p><strong>Anonymous random handle.</strong> A handle and an internal user UUID are generated once and stored on your device. They identify your community posts but are not tied to any real-world identifier.</p>
+
+            <p><strong>Notifications.</strong> TankSide schedules <em>local</em> notifications for water changes, parameter tests, dosing, and equipment service. These are generated entirely on your device.</p>
+
+            <p><strong>Camera and photo library.</strong> If you grant permission, TankSide uses photos to log them, send to AI features, or attach to journal/community posts.</p>
+
+            <h3>Data we explicitly do <strong>not</strong> collect</h3>
+            <ul>
+                <li>❌ Analytics (no Firebase, Mixpanel, Amplitude, etc.)</li>
+                <li>❌ Crash reports (no Crashlytics)</li>
+                <li>❌ Advertising identifier (IDFA)</li>
+                <li>❌ Email, phone number, real name</li>
+                <li>❌ Location, contacts, calendar, microphone</li>
+            </ul>
+
+            <h3>Subprocessors</h3>
+            <table>
+                <tr><th>Service</th><th>Purpose</th><th>Data</th></tr>
+                <tr><td>Apple iCloud</td><td>Optional cross-device sync</td><td>All tank data, encrypted in your private iCloud</td></tr>
+                <tr><td>Apple StoreKit</td><td>Subscription billing</td><td>Apple's standard transaction info</td></tr>
+                <tr><td>Cloudflare</td><td>Hosts the proxy Worker</td><td>StoreKit JWS, photos for AI features</td></tr>
+                <tr><td>Anthropic</td><td>AI behind diagnosis / assistant / fish ID</td><td>Photos sent for analysis (not retained)</td></tr>
+            </table>
+
+            <h3>Your rights</h3>
+            <ul>
+                <li><strong>Export your data:</strong> the share/PDF feature exports a full report for any tank.</li>
+                <li><strong>Delete your data:</strong> delete the app and disable iCloud sync.</li>
+                <li><strong>Reset your community handle:</strong> delete and re-install. A new random handle generates.</li>
+                <li><strong>Cancel your subscription:</strong> Settings → Apple ID → Subscriptions → TankSide.</li>
+            </ul>
+
+            <h3>Children's privacy</h3>
+            <p>TankSide is rated 4+ and contains no age-restricted content. We do not knowingly collect data from children under 13.</p>
+
+            <h3>Changes to this policy</h3>
+            <p>If we materially change anything, we'll bump the "Last updated" date and surface a notice in-app the next time you launch.</p>
+        </section>
+
+        <section id="support">
+            <h2>Support</h2>
+            <p>Have a question, found a bug, or want to suggest a feature?</p>
+            <p>Email <a href="mailto:support@cadersclaw.com">support@cadersclaw.com</a> and we'll get back to you within a few days.</p>
+
+            <h3>FAQ</h3>
+            <h4>Why is the AI feature behind a subscription?</h4>
+            <p>Each AI photo analysis costs us money on Anthropic's end. The subscription covers those costs and supports development. Logging, charts, calculators, library, community, equipment, and dosing are all free.</p>
+
+            <h4>How do I cancel?</h4>
+            <p>iOS Settings → tap your name at top → Subscriptions → TankSide → Cancel.</p>
+
+            <h4>I don't see my tanks on a new device.</h4>
+            <p>v1.0 is local-only. iCloud sync is coming in v1.1.</p>
+
+            <h4>Can I report a community post?</h4>
+            <p>Reply with @report and a brief reason. We're working on a more formal moderation flow for v1.1.</p>
+        </section>
+
+        <section id="terms">
+            <h2>Terms of Use</h2>
+            <p>TankSide is provided as-is. Aquarium care is your responsibility. Use the app's recommendations as guidance, not gospel. We do our best to be accurate, but the app is not a substitute for vet/aquatic biologist advice in serious cases.</p>
+            <p>Standard <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a> applies.</p>
+        </section>
+    </div>
+</main>
+
+<footer>
+    © 2026 Caders Claw · made with care
+</footer>
+
+</body>
+</html>
